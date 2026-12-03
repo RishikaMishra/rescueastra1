@@ -25,6 +25,9 @@ subprojects {
                 if (namespace == null) {
                     namespace = "com.example.rescueastra.${project.name}"
                 }
+                if ((compileSdk ?: 0) < 35) {
+                    compileSdk = 35
+                }
                 compileOptions {
                     sourceCompatibility = JavaVersion.VERSION_11
                     targetCompatibility = JavaVersion.VERSION_11
