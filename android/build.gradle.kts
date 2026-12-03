@@ -4,13 +4,6 @@ allprojects {
         google()
         mavenCentral()
     }
-    
-    configurations.all {
-        resolutionStrategy {
-            force("org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.0")
-            force("org.jetbrains.kotlin:kotlin-stdlib:2.1.0")
-        }
-    }
 }
 
 subprojects {
