@@ -10,6 +10,18 @@ subprojects {
     afterEvaluate {
         if (pluginManager.hasPlugin("com.android.library")) {
             extensions.getByType(com.android.build.gradle.LibraryExtension::class.java).apply {
+                val manifestFile = file("src/main/AndroidManifest.xml")
+                if (manifestFile.exists()) {
+                    val manifestText = manifestFile.readText()
+                    val packageRegex = Regex("""\s*package\s*=\s*"([^"]+)"""")
+                    val match = packageRegex.find(manifestText)
+                    if (match != null) {
+                        if (namespace == null) {
+                            namespace = match.groupValues[1]
+                        }
+                        manifestFile.writeText(manifestText.replaceFirst(packageRegex, ""))
+                    }
+                }
                 if (namespace == null) {
                     namespace = "com.example.rescueastra.${project.name}"
                 }
